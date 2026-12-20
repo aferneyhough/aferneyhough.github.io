@@ -26,7 +26,18 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:15px;
 .item-text{flex:1;display:flex;justify-content:space-between;gap:12px}.name{font-weight:600}.qty{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
 .item.done .name{text-decoration:line-through;color:#929b93}.item.done .qty{opacity:.65}
 .item-detail{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1;min-width:0}
-.details-toggle{border:0;background:transparent;color:var(--green2);font:700 11px/1.3 inherit;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.details-toggle{display:inline-grid;place-items:center;width:25px;height:25px;border:1px solid #c8d5ca;border-radius:50%;background:#edf3ed;color:var(--green);font:700 19px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 2px 5px #20352d12;transition:background .15s,transform .15s,border-color .15s}
+.details-toggle:hover{background:#dce9dd;border-color:var(--green2);transform:scale(1.08)}
+.details-toggle:focus-visible{outline:3px solid #c49a4b;outline-offset:2px}
+.menu-card{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);padding:18px 20px;margin:0 0 20px}
+.menu-title{font:600 25px Georgia,serif;margin:0 0 13px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.menu-group h3{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--green2);margin:0 0 7px}
+.menu-group ul{margin:0;padding:0;list-style:none}
+.menu-group li{font-size:13px;padding:4px 0;border-bottom:1px solid #f0ece4}
+.menu-group li:last-child{border-bottom:0}
+@media(max-width:700px){.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.menu-grid{grid-template-columns:1fr}}
 .uses{display:none;color:var(--muted);font-size:12px;line-height:1.45;background:#f5f4ed;border-left:2px solid var(--gold);padding:7px 9px;border-radius:0 6px 6px 0}
 .uses.open{display:block}
 
@@ -35,8 +46,18 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><div class="eyebrow">December 26 · Christmas gathering</div><h1>Fiesta Shopping List</h1><p class="sub">Everything for the tacos, snacks, drinks and churros. Check things off as you shop.</p></div></header>
+<header><div class="wrap"><div class="eyebrow">December 26 · Christmas gathering</div><h1>Fiesta Shopping List</h1><p class="sub">The full Christmas menu and everything you need to bring it together. Check things off as you shop.</p></div></header>
 <main class="wrap">
+<section class="menu-card" aria-labelledby="menuHeading">
+ <h2 class="menu-title" id="menuHeading">The Christmas Fiesta Menu</h2>
+ <div class="menu-grid">
+  <div class="menu-group"><h3>Appetizers</h3><ul>
+   <li>Christmas tree guacamole</li><li>Mexican street corn</li><li>Mini chicken tinga tacos</li><li>Mini cheese quesadillas</li><li>Chorizo queso fundido</li><li>Shrimp ceviche tostadas</li>
+  </ul></div>
+  <div class="menu-group"><h3>Main</h3><ul><li>Beef birria tacos with consommé</li></ul><h3 style="margin-top:14px">Sides</h3><ul><li>Pickled red onions</li></ul></div>
+  <div class="menu-group"><h3>Drinks</h3><ul><li>Watermelon & strawberry agua fresca</li><li>Ninja SLUSHi frozen margaritas</li></ul><h3 style="margin-top:14px">Dessert</h3><ul><li>Mexican vanilla, cinnamon & piloncillo crème brûlée</li></ul></div>
+ </div>
+</section>
 <div class="toolbar">
  <div class="progress-card"><div class="progress-top"><span>Your shopping progress</span><span id="progressText">0 of 0 items</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
  <div class="actions"><button class="btn" id="showRemaining">Show remaining</button><button class="btn" id="reset">Reset list</button></div>
@@ -222,13 +243,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
   const detail=document.createElement('span');
   detail.className='item-detail';
   const toggle=document.createElement('button');
-  toggle.type='button';toggle.className='details-toggle';toggle.textContent='＋ Menu item';
+  toggle.type='button';toggle.className='details-toggle';toggle.textContent='+';toggle.setAttribute('aria-label','Show menu items using '+name);toggle.title='Show menu items using '+name;
   toggle.setAttribute('aria-expanded','false');
   const panel=document.createElement('span');
   panel.className='uses';panel.textContent=use;
   toggle.addEventListener('click',()=>{
    const open=panel.classList.toggle('open');
-   toggle.textContent=open?'－ Hide menu item':'＋ Menu item';
+   toggle.textContent=open?'−':'+';toggle.setAttribute('aria-label',(open?'Hide':'Show')+' menu items using '+name);
    toggle.setAttribute('aria-expanded',String(open));
   });
   detail.append(toggle,panel);
