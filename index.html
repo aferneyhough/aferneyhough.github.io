@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173c32">
+<title>Christmas Fiesta · Shopping List</title>
+<style>
+:root{--ink:#20352d;--muted:#718078;--green:#173c32;--green2:#285847;--cream:#fbf8f0;--paper:#fffdf8;--line:#e8e2d6;--red:#a33d36;--gold:#c49a4b;--shadow:0 12px 36px #20352d12}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--green);color:#fff;padding:38px 20px 32px;position:relative;overflow:hidden}header:after{content:"✳";position:absolute;right:7%;top:-48px;font-size:210px;color:#ffffff0d;pointer-events:none}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}.eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:800;color:#e5c98d}
+h1{font-family:Georgia,serif;font-size:clamp(34px,6vw,54px);font-weight:500;line-height:1.05;margin:10px 0 9px}.sub{color:#d5e1d9;margin:0;max-width:580px}
+main{padding:26px 0 60px}.toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px}
+.progress-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:15px 18px;box-shadow:var(--shadow);flex:1;min-width:240px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;font-weight:750;font-size:13px}.track{height:8px;background:#e9eee9;border-radius:99px;margin-top:10px;overflow:hidden}.fill{height:100%;width:0;background:var(--green2);border-radius:99px;transition:width .2s}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.btn:hover{border-color:var(--green2);color:var(--green2)}
+.note{font-size:12px;color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+.section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 17px;border-bottom:1px solid var(--line);background:#fffefa}
+.section-head h2{font:600 20px Georgia,serif;margin:0}.count{font-size:11px;font-weight:800;color:var(--muted);background:#f0eee7;border-radius:99px;padding:4px 8px}
+.items{padding:5px 17px 10px}.item{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid #f0ece4;cursor:pointer}.item:last-child{border-bottom:0}
+.item input{appearance:none;flex:0 0 19px;width:19px;height:19px;margin:2px 0 0;border:1.6px solid #b7c1b8;border-radius:5px;background:white;cursor:pointer;position:relative}
+.item input:checked{background:var(--green2);border-color:var(--green2)}.item input:checked:after{content:"✓";position:absolute;color:white;font-size:14px;font-weight:900;left:3px;top:-1px}
+.item-text{flex:1;display:flex;justify-content:space-between;gap:12px}.name{font-weight:600}.qty{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
+.item.done .name{text-decoration:line-through;color:#929b93}.item.done .qty{opacity:.65}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.actions{justify-content:flex-end}.item-text{gap:8px}.qty{white-space:normal}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="eyebrow">December 26 · Christmas gathering</div><h1>Fiesta Shopping List</h1><p class="sub">Everything for the tacos, snacks, drinks and churros. Check things off as you shop.</p></div></header>
+<main class="wrap">
+<div class="toolbar">
+ <div class="progress-card"><div class="progress-top"><span>Your shopping progress</span><span id="progressText">0 of 0 items</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div>
+ <div class="actions"><button class="btn" id="showRemaining">Show remaining</button><button class="btn" id="reset">Reset list</button></div>
+</div>
+<p class="note">Your checkmarks are saved in a cookie on this browser. They won't sync to other people or devices.</p>
+<div class="grid" id="list">
+<section data-category="Produce"><div class="section-head"><h2>Produce</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Avocados</span><span class="qty">8–10</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Roma tomatoes</span><span class="qty">12</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cherry tomatoes</span><span class="qty">1 pint</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">White onions</span><span class="qty">5</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Red onions</span><span class="qty">3</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Garlic</span><span class="qty">3 bulbs</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cilantro</span><span class="qty">4 bunches</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Limes</span><span class="qty">24</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Jalapeños</span><span class="qty">6</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Poblano peppers</span><span class="qty">2</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Red bell pepper</span><span class="qty">1</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Yellow bell pepper (tree star)</span><span class="qty">1</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cucumbers</span><span class="qty">2</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Watermelon</span><span class="qty">1 small</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Strawberries</span><span class="qty">1 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Rosemary</span><span class="qty">1 bunch</span></span></div>
+</div></section>
+<section data-category="Meat & seafood"><div class="section-head"><h2>Meat & seafood</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Beef chuck roast</span><span class="qty">5–6 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Beef short ribs</span><span class="qty">2 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Boneless chicken thighs or breasts</span><span class="qty">2 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Mexican chorizo</span><span class="qty">1 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cooked shrimp</span><span class="qty">1.5 lb</span></span></div>
+</div></section>
+<section data-category="Dairy"><div class="section-head"><h2>Dairy</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Oaxaca cheese</span><span class="qty">2 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Monterey Jack</span><span class="qty">1.5 lb</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cotija</span><span class="qty">1.5 cups</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Mexican crema or sour cream</span><span class="qty">500 ml</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Butter</span><span class="qty">For corn & cooking</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Milk or cream</span><span class="qty">Optional, for chocolate sauce</span></span></div>
+</div></section>
+<section data-category="Tortillas & snacks"><div class="section-head"><h2>Tortillas & snacks</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Corn tortillas</span><span class="qty">60–65</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Small flour tortillas</span><span class="qty">12–16</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Tostada shells</span><span class="qty">1 pack</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Tortilla chips</span><span class="qty">2 large bags</span></span></div>
+</div></section>
+<section data-category="Dried chiles & seasonings"><div class="section-head"><h2>Dried chiles & seasonings</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Guajillo chiles</span><span class="qty">6</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Ancho chiles</span><span class="qty">4</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Pasilla chiles</span><span class="qty">2</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Chipotles in adobo</span><span class="qty">1 can</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Mexican oregano</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Ground cumin</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Smoked paprika</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Chili powder</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Whole cloves</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cinnamon sticks</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Bay leaves</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Ground cinnamon</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Salt & black pepper</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Tajín</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Coarse salt</span><span class="qty">For margarita rims</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cinnamon sugar</span><span class="qty">If not included with churros</span></span></div>
+</div></section>
+<section data-category="Pantry"><div class="section-head"><h2>Pantry</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Beef broth</span><span class="qty">2 L + extra if needed</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Chicken broth</span><span class="qty">1 L</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">White vinegar</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Apple cider vinegar</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Neutral cooking oil</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Mayonnaise</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Granulated sugar</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Regular limeade (not sugar-free)</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Mexican vanilla extract</span><span class="qty">Optional</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Agave syrup</span><span class="qty">Optional</span></span></div>
+</div></section>
+<section data-category="Frozen dessert & dips"><div class="section-head"><h2>Frozen dessert & dips</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Frozen churro bites / churros</span><span class="qty">30–40 bites, or 2–3 each</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Chocolate dipping sauce or chocolate chips + cream</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Dulce de leche / caramel sauce</span><span class="qty"></span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Strawberry dipping sauce</span><span class="qty">Optional</span></span></div>
+</div></section>
+<section data-category="Drinks"><div class="section-head"><h2>Drinks</h2><span class="count"></span></div><div class="items">
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Blanco tequila</span><span class="qty">750 ml</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cointreau / triple sec</span><span class="qty">375 ml</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Ice</span><span class="qty">2 large bags</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Water</span><span class="qty">For agua frescas</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Red & green sanding sugar</span><span class="qty">Margarita garnish bar</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Cranberries</span><span class="qty">Garnish</span></span></div>
+<div class="item"><input type="checkbox"><span class="item-text"><span class="name">Pomegranate seeds</span><span class="qty">Garnish</span></span></div>
+</div></section>
+</div>
+</main>
+<footer>Made for a very merry, very cheesy Christmas fiesta. 🎄</footer>
+<script>
+(function(){
+ const COOKIE='fiesta-shopping-v1';
+ const boxes=[...document.querySelectorAll('.item input')];
+ const rows=[...document.querySelectorAll('.item')];
+ const sections=[...document.querySelectorAll('section')];
+ let remainingOnly=false;
+ function readCookie(){const match=document.cookie.split('; ').find(x=>x.startsWith(COOKIE+'='));if(!match)return [];try{return JSON.parse(decodeURIComponent(match.split('=').slice(1).join('=')))}catch(e){return []}}
+ function save(){const ids=boxes.map((b,i)=>b.checked?i:null).filter(i=>i!==null);document.cookie=COOKIE+'='+encodeURIComponent(JSON.stringify(ids))+'; max-age=31536000; path=/; SameSite=Lax; Secure';}
+ function update(){let done=0;boxes.forEach((b,i)=>{rows[i].classList.toggle('done',b.checked);if(b.checked)done++;rows[i].style.display=remainingOnly&&b.checked?'none':'';});
+ document.getElementById('progressText').textContent=done+' of '+boxes.length+' items';document.getElementById('progressFill').style.width=(done/boxes.length*100)+'%';
+ sections.forEach(s=>{const all=[...s.querySelectorAll('.item input')],n=all.filter(b=>b.checked).length;s.querySelector('.count').textContent=n+'/'+all.length; s.style.display=remainingOnly&&n===all.length?'none':'';});
+ }
+ readCookie().forEach(i=>{if(Number.isInteger(i)&&boxes[i])boxes[i].checked=true});
+ boxes.forEach(b=>b.addEventListener('change',()=>{save();update()}));
+ document.getElementById('showRemaining').addEventListener('click',e=>{remainingOnly=!remainingOnly;e.currentTarget.textContent=remainingOnly?'Show all items':'Show remaining';update()});
+ document.getElementById('reset').addEventListener('click',()=>{if(!confirm('Clear all checkmarks and reset the shopping list?'))return;boxes.forEach(b=>b.checked=false);save();remainingOnly=false;document.getElementById('showRemaining').textContent='Show remaining';update()});
+ update();
+})();
+</script>
+</body></html>
