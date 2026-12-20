@@ -25,6 +25,11 @@ section{background:var(--paper);border:1px solid var(--line);border-radius:15px;
 .item input:checked{background:var(--green2);border-color:var(--green2)}.item input:checked:after{content:"✓";position:absolute;color:white;font-size:14px;font-weight:900;left:3px;top:-1px}
 .item-text{flex:1;display:flex;justify-content:space-between;gap:12px}.name{font-weight:600}.qty{color:var(--muted);font-size:13px;text-align:right;white-space:nowrap}
 .item.done .name{text-decoration:line-through;color:#929b93}.item.done .qty{opacity:.65}
+.item-detail{display:flex;flex-direction:column;align-items:flex-start;gap:5px;flex:1;min-width:0}
+.details-toggle{border:0;background:transparent;color:var(--green2);font:700 11px/1.3 inherit;padding:3px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.uses{display:none;color:var(--muted);font-size:12px;line-height:1.45;background:#f5f4ed;border-left:2px solid var(--gold);padding:7px 9px;border-radius:0 6px 6px 0}
+.uses.open{display:block}
+
 footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.toolbar{align-items:stretch}.actions{justify-content:flex-end}.item-text{gap:8px}.qty{white-space:normal}}
 </style>
@@ -138,6 +143,98 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:0 20px 28px}
  document.getElementById('progressText').textContent=done+' of '+boxes.length+' items';document.getElementById('progressFill').style.width=(done/boxes.length*100)+'%';
  sections.forEach(s=>{const all=[...s.querySelectorAll('.item input')],n=all.filter(b=>b.checked).length;s.querySelector('.count').textContent=n+'/'+all.length; s.style.display=remainingOnly&&n===all.length?'none':'';});
  }
+
+ const menuUses={
+  "Avocados":"Christmas tree guacamole; shrimp ceviche tostadas",
+  "Roma tomatoes":"Guacamole; mini chicken tinga tacos; shrimp ceviche tostadas",
+  "Cherry tomatoes":"Christmas tree guacamole / garnish",
+  "White onions":"Chicken tinga; beef birria and consommé",
+  "Red onions":"Shrimp ceviche tostadas; pickled red onions; guacamole",
+  "Garlic":"Mexican street corn; chicken tinga; beef birria",
+  "Cilantro":"Guacamole; street corn; shrimp ceviche tostadas; birria garnish",
+  "Limes":"Guacamole; street corn; shrimp ceviche tostadas; agua frescas; margaritas",
+  "Jalapeños":"Christmas tree guacamole; shrimp ceviche tostadas",
+  "Poblano peppers":"Chorizo queso fundido",
+  "Red bell pepper":"Christmas tree guacamole",
+  "Yellow bell pepper (tree star)":"Christmas tree guacamole decoration",
+  "Cucumbers":"Shrimp ceviche tostadas; watermelon/strawberry agua frescas (optional garnish)",
+  "Watermelon":"Watermelon/strawberry agua fresca",
+  "Strawberries":"Watermelon/strawberry agua fresca; optional churro dipping sauce",
+  "Rosemary":"Festive drink garnish",
+  "Beef chuck roast":"Beef birria tacos with consommé",
+  "Beef short ribs":"Beef birria tacos with consommé",
+  "Boneless chicken thighs or breasts":"Mini chicken tinga tacos",
+  "Mexican chorizo":"Chorizo queso fundido",
+  "Cooked shrimp":"Shrimp ceviche tostadas",
+  "Oaxaca cheese":"Chorizo queso fundido",
+  "Monterey Jack":"Mini cheese quesadillas; chorizo queso fundido; Mexican street corn",
+  "Cotija":"Mexican street corn",
+  "Mexican crema or sour cream":"Mexican street corn; topping for tacos",
+  "Butter":"Mexican street corn; mini cheese quesadillas",
+  "Milk or cream":"Optional chocolate dipping sauce for churros",
+  "Corn tortillas":"Mini chicken tinga tacos; beef birria tacos",
+  "Small flour tortillas":"Mini cheese quesadillas; chorizo queso fundido",
+  "Tostada shells":"Shrimp ceviche tostadas",
+  "Tortilla chips":"Christmas tree guacamole; chorizo queso fundido",
+  "Guajillo chiles":"Beef birria and consommé",
+  "Ancho chiles":"Beef birria and consommé",
+  "Pasilla chiles":"Beef birria and consommé",
+  "Chipotles in adobo":"Mini chicken tinga tacos",
+  "Mexican oregano":"Beef birria and consommé",
+  "Ground cumin":"Beef birria; chicken tinga",
+  "Smoked paprika":"Chicken tinga; birria seasoning",
+  "Chili powder":"Mexican street corn",
+  "Whole cloves":"Beef birria and consommé",
+  "Cinnamon sticks":"Beef birria and consommé",
+  "Bay leaves":"Beef birria and consommé",
+  "Ground cinnamon":"Churro topping / cinnamon sugar",
+  "Salt & black pepper":"Seasoning for birria, chicken tinga and other dishes",
+  "Tajín":"Agua fresca and margarita garnish",
+  "Coarse salt":"Margarita rims",
+  "Cinnamon sugar":"Churro topping",
+  "Beef broth":"Beef birria consommé",
+  "Chicken broth":"Mini chicken tinga tacos",
+  "White vinegar":"Pickled red onions",
+  "Apple cider vinegar":"Pickled red onions",
+  "Neutral cooking oil":"Cooking birria, chicken tinga, quesadillas and street corn",
+  "Mayonnaise":"Mexican street corn",
+  "Granulated sugar":"Watermelon/strawberry agua frescas; pickled onions as needed",
+  "Regular limeade (not sugar-free)":"Ninja SLUSHi frozen margaritas",
+  "Mexican vanilla extract":"Optional agua fresca flavouring",
+  "Agave syrup":"Optional Ninja SLUSHi frozen margaritas",
+  "Frozen churro bites / churros":"Dessert",
+  "Chocolate dipping sauce or chocolate chips + cream":"Churro dipping sauce",
+  "Dulce de leche / caramel sauce":"Churro dipping sauce",
+  "Strawberry dipping sauce":"Optional churro dipping sauce",
+  "Blanco tequila":"Ninja SLUSHi frozen margaritas",
+  "Cointreau / triple sec":"Ninja SLUSHi frozen margaritas",
+  "Ice":"Ninja SLUSHi frozen margaritas; chilling drinks",
+  "Water":"Watermelon/strawberry agua frescas",
+  "Red & green sanding sugar":"Festive margarita glass rims",
+  "Cranberries":"Festive drink garnish",
+  "Pomegranate seeds":"Christmas tree guacamole decoration / festive garnish"
+ };
+ rows.forEach(row=>{
+  const name=row.querySelector('.name')?.textContent.trim();
+  const use=menuUses[name];
+  if(!use)return;
+  const textWrap=row.querySelector('.item-text');
+  const detail=document.createElement('span');
+  detail.className='item-detail';
+  const toggle=document.createElement('button');
+  toggle.type='button';toggle.className='details-toggle';toggle.textContent='＋ Menu item';
+  toggle.setAttribute('aria-expanded','false');
+  const panel=document.createElement('span');
+  panel.className='uses';panel.textContent=use;
+  toggle.addEventListener('click',()=>{
+   const open=panel.classList.toggle('open');
+   toggle.textContent=open?'－ Hide menu item':'＋ Menu item';
+   toggle.setAttribute('aria-expanded',String(open));
+  });
+  detail.append(toggle,panel);
+  textWrap.append(detail);
+ });
+
  readCookie().forEach(i=>{if(Number.isInteger(i)&&boxes[i])boxes[i].checked=true});
  boxes.forEach(b=>b.addEventListener('change',()=>{save();update()}));
  document.getElementById('showRemaining').addEventListener('click',e=>{remainingOnly=!remainingOnly;e.currentTarget.textContent=remainingOnly?'Show all items':'Show remaining';update()});
